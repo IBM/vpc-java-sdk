@@ -1,5 +1,5 @@
 /*
- * (C) Copyright IBM Corp. 2023, 2024, 2025, 2026.
+ * (C) Copyright IBM Corp. 2020, 2026.
  *
  * Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with
  * the License. You may obtain a copy of the License at
@@ -22,10 +22,25 @@ import com.ibm.cloud.sdk.core.service.model.GenericModel;
  * VPNGatewayPrototype.
  *
  * Classes which extend this class:
- * - VPNGatewayPrototypeVPNGatewayRouteModePrototype
- * - VPNGatewayPrototypeVPNGatewayPolicyModePrototype
+ * - VPNGatewayPrototypeVPNGatewayRegionalAvailabilityModeByMember
+ * - VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnet
+ * - VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMember
  */
 public class VPNGatewayPrototype extends GenericModel {
+
+  /**
+   * The availability mode of the VPN gateway:
+   * - `zonal`: The VPN gateway is deployed in a single zone in the region. Availability is
+   *   limited to that zone.
+   * - `regional`: The VPN gateway is deployed across multiple zones in the region. This mode
+   *   provides zone-level redundancy.
+   */
+  public interface AvailabilityMode {
+    /** regional. */
+    String REGIONAL = "regional";
+    /** zonal. */
+    String ZONAL = "zonal";
+  }
 
   /**
    * The mode for this VPN gateway.
@@ -35,17 +50,35 @@ public class VPNGatewayPrototype extends GenericModel {
     String ROUTE = "route";
   }
 
+  @SerializedName("availability_mode")
+  protected String availabilityMode;
   protected String name;
   @SerializedName("resource_group")
   protected ResourceGroupIdentity resourceGroup;
-  protected SubnetIdentity subnet;
+  protected List<VPNGatewayMemberPrototype> members;
   @SerializedName("advertised_cidrs")
   protected List<String> advertisedCidrs;
   @SerializedName("local_asn")
   protected Long localAsn;
   protected String mode;
+  protected SubnetIdentity subnet;
 
   protected VPNGatewayPrototype() { }
+
+  /**
+   * Gets the availabilityMode.
+   *
+   * The availability mode of the VPN gateway:
+   * - `zonal`: The VPN gateway is deployed in a single zone in the region. Availability is
+   *   limited to that zone.
+   * - `regional`: The VPN gateway is deployed across multiple zones in the region. This mode
+   *   provides zone-level redundancy.
+   *
+   * @return the availabilityMode
+   */
+  public String availabilityMode() {
+    return availabilityMode;
+  }
 
   /**
    * Gets the name.
@@ -72,14 +105,14 @@ public class VPNGatewayPrototype extends GenericModel {
   }
 
   /**
-   * Gets the subnet.
+   * Gets the members.
    *
-   * Identifies a subnet by a unique property.
+   * The members to use for the VPN gateway.
    *
-   * @return the subnet
+   * @return the members
    */
-  public SubnetIdentity subnet() {
-    return subnet;
+  public List<VPNGatewayMemberPrototype> members() {
+    return members;
   }
 
   /**
@@ -117,6 +150,17 @@ public class VPNGatewayPrototype extends GenericModel {
    */
   public String mode() {
     return mode;
+  }
+
+  /**
+   * Gets the subnet.
+   *
+   * Identifies a subnet by a unique property.
+   *
+   * @return the subnet
+   */
+  public SubnetIdentity subnet() {
+    return subnet;
   }
 }
 

@@ -1,5 +1,5 @@
 /*
- * (C) Copyright IBM Corp. 2023, 2024, 2025, 2026.
+ * (C) Copyright IBM Corp. 2020, 2026.
  *
  * Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with
  * the License. You may obtain a copy of the License at
@@ -14,9 +14,9 @@
 package com.ibm.cloud.is.vpc.v1.model;
 
 /**
- * VPNGatewayPolicyMode.
+ * VPNGatewayZonalAvailabilityModeVPNGatewayPolicyMode.
  */
-public class VPNGatewayPolicyMode extends VPNGateway {
+public class VPNGatewayZonalAvailabilityModeVPNGatewayPolicyMode extends VPNGatewayZonalAvailabilityMode {
 
   /**
    * The health of this resource:
@@ -67,6 +67,16 @@ public class VPNGatewayPolicyMode extends VPNGateway {
   }
 
   /**
+   * The availability mode of the VPN gateway:
+   * - `zonal`: The VPN gateway is deployed in a single zone in the region. Availability is
+   *   limited to that zone.
+   */
+  public interface AvailabilityMode {
+    /** zonal. */
+    String ZONAL = "zonal";
+  }
+
+  /**
    * The mode for this VPN gateway.
    */
   public interface Mode {
@@ -75,6 +85,6 @@ public class VPNGatewayPolicyMode extends VPNGateway {
   }
 
 
-  protected VPNGatewayPolicyMode() { }
+  protected VPNGatewayZonalAvailabilityModeVPNGatewayPolicyMode() { }
 }
 

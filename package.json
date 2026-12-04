@@ -10,7 +10,7 @@
     "@semantic-release/exec": "7.1.0",
     "@semantic-release/git": "10.0.1",
     "@semantic-release/github": "11.0.6",
-    "@semantic-release/npm": "13.1.5"
+    "@semantic-release/npm": "13.2.0"
   },
   "scripts": {
     "semantic-release": "semantic-release"
@@ -18,5 +18,8 @@
   "engines": {
     "npm": ">=11.6.2",
     "node": ">=20.8.1"
+  },
+  "overrides": {
+    "npm": "11.21.2"
   }
 }

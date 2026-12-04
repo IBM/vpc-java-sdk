@@ -1,0 +1,104 @@
+/*
+ * (C) Copyright IBM Corp. 2020, 2026.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with
+ * the License. You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on
+ * an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the
+ * specific language governing permissions and limitations under the License.
+ */
+
+package com.ibm.cloud.is.vpc.v1.model;
+
+import com.ibm.cloud.sdk.core.service.model.GenericModel;
+
+/**
+ * The listVpnGatewayMembers options.
+ */
+public class ListVpnGatewayMembersOptions extends GenericModel {
+
+  protected String vpnGatewayId;
+
+  /**
+   * Builder.
+   */
+  public static class Builder {
+    private String vpnGatewayId;
+
+    /**
+     * Instantiates a new Builder from an existing ListVpnGatewayMembersOptions instance.
+     *
+     * @param listVpnGatewayMembersOptions the instance to initialize the Builder with
+     */
+    private Builder(ListVpnGatewayMembersOptions listVpnGatewayMembersOptions) {
+      this.vpnGatewayId = listVpnGatewayMembersOptions.vpnGatewayId;
+    }
+
+    /**
+     * Instantiates a new builder.
+     */
+    public Builder() {
+    }
+
+    /**
+     * Instantiates a new builder with required properties.
+     *
+     * @param vpnGatewayId the vpnGatewayId
+     */
+    public Builder(String vpnGatewayId) {
+      this.vpnGatewayId = vpnGatewayId;
+    }
+
+    /**
+     * Builds a ListVpnGatewayMembersOptions.
+     *
+     * @return the new ListVpnGatewayMembersOptions instance
+     */
+    public ListVpnGatewayMembersOptions build() {
+      return new ListVpnGatewayMembersOptions(this);
+    }
+
+    /**
+     * Set the vpnGatewayId.
+     *
+     * @param vpnGatewayId the vpnGatewayId
+     * @return the ListVpnGatewayMembersOptions builder
+     */
+    public Builder vpnGatewayId(String vpnGatewayId) {
+      this.vpnGatewayId = vpnGatewayId;
+      return this;
+    }
+  }
+
+  protected ListVpnGatewayMembersOptions() { }
+
+  protected ListVpnGatewayMembersOptions(Builder builder) {
+    com.ibm.cloud.sdk.core.util.Validator.notEmpty(builder.vpnGatewayId,
+      "vpnGatewayId cannot be empty");
+    vpnGatewayId = builder.vpnGatewayId;
+  }
+
+  /**
+   * New builder.
+   *
+   * @return a ListVpnGatewayMembersOptions builder
+   */
+  public Builder newBuilder() {
+    return new Builder(this);
+  }
+
+  /**
+   * Gets the vpnGatewayId.
+   *
+   * The VPN gateway identifier.
+   *
+   * @return the vpnGatewayId
+   */
+  public String vpnGatewayId() {
+    return vpnGatewayId;
+  }
+}
+

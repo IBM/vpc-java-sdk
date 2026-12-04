@@ -1,5 +1,5 @@
 /*
- * (C) Copyright IBM Corp. 2023, 2024, 2025, 2026.
+ * (C) Copyright IBM Corp. 2020, 2026.
  *
  * Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with
  * the License. You may obtain a copy of the License at
@@ -16,7 +16,9 @@ package com.ibm.cloud.is.vpc.v1.model;
 import com.ibm.cloud.is.vpc.v1.model.CreateVpnGatewayOptions;
 import com.ibm.cloud.is.vpc.v1.model.ResourceGroupIdentityById;
 import com.ibm.cloud.is.vpc.v1.model.SubnetIdentityById;
-import com.ibm.cloud.is.vpc.v1.model.VPNGatewayPrototypeVPNGatewayRouteModePrototype;
+import com.ibm.cloud.is.vpc.v1.model.VPNGatewayMemberPrivateIPPrototypeReservedIPPrototypeVPNGatewayContext;
+import com.ibm.cloud.is.vpc.v1.model.VPNGatewayMemberPrototype;
+import com.ibm.cloud.is.vpc.v1.model.VPNGatewayPrototypeVPNGatewayRegionalAvailabilityModeByMemberVPNGatewayRegionalAvailabilityModeByMemberVPNGatewayRouteModePrototype;
 import com.ibm.cloud.is.vpc.v1.utils.TestUtilities;
 import com.ibm.cloud.sdk.core.service.model.FileWithMetadata;
 import java.io.InputStream;
@@ -44,17 +46,29 @@ public class CreateVpnGatewayOptionsTest {
       .build();
     assertEquals(subnetIdentityModel.id(), "0717-7ec86020-1c6e-4889-b3f0-a15f2e50f87e");
 
-    VPNGatewayPrototypeVPNGatewayRouteModePrototype vpnGatewayPrototypeModel = new VPNGatewayPrototypeVPNGatewayRouteModePrototype.Builder()
+    VPNGatewayMemberPrivateIPPrototypeReservedIPPrototypeVPNGatewayContext vpnGatewayMemberPrivateIpPrototypeModel = new VPNGatewayMemberPrivateIPPrototypeReservedIPPrototypeVPNGatewayContext.Builder()
+      .subnet(subnetIdentityModel)
+      .build();
+    assertEquals(vpnGatewayMemberPrivateIpPrototypeModel.subnet(), subnetIdentityModel);
+
+    VPNGatewayMemberPrototype vpnGatewayMemberPrototypeModel = new VPNGatewayMemberPrototype.Builder()
+      .privateIp(vpnGatewayMemberPrivateIpPrototypeModel)
+      .build();
+    assertEquals(vpnGatewayMemberPrototypeModel.privateIp(), vpnGatewayMemberPrivateIpPrototypeModel);
+
+    VPNGatewayPrototypeVPNGatewayRegionalAvailabilityModeByMemberVPNGatewayRegionalAvailabilityModeByMemberVPNGatewayRouteModePrototype vpnGatewayPrototypeModel = new VPNGatewayPrototypeVPNGatewayRegionalAvailabilityModeByMemberVPNGatewayRegionalAvailabilityModeByMemberVPNGatewayRouteModePrototype.Builder()
       .name("my-vpn-gateway")
       .resourceGroup(resourceGroupIdentityModel)
-      .subnet(subnetIdentityModel)
+      .availabilityMode("regional")
+      .members(java.util.Arrays.asList(vpnGatewayMemberPrototypeModel))
       .advertisedCidrs(java.util.Arrays.asList("192.168.3.0/24"))
       .localAsn(Long.valueOf("64520"))
       .mode("route")
       .build();
     assertEquals(vpnGatewayPrototypeModel.name(), "my-vpn-gateway");
     assertEquals(vpnGatewayPrototypeModel.resourceGroup(), resourceGroupIdentityModel);
-    assertEquals(vpnGatewayPrototypeModel.subnet(), subnetIdentityModel);
+    assertEquals(vpnGatewayPrototypeModel.availabilityMode(), "regional");
+    assertEquals(vpnGatewayPrototypeModel.members(), java.util.Arrays.asList(vpnGatewayMemberPrototypeModel));
     assertEquals(vpnGatewayPrototypeModel.advertisedCidrs(), java.util.Arrays.asList("192.168.3.0/24"));
     assertEquals(vpnGatewayPrototypeModel.localAsn(), Long.valueOf("64520"));
     assertEquals(vpnGatewayPrototypeModel.mode(), "route");

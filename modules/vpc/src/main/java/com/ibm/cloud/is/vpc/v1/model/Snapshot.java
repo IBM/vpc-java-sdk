@@ -1,5 +1,5 @@
 /*
- * (C) Copyright IBM Corp. 2023, 2024, 2025, 2026.
+ * (C) Copyright IBM Corp. 2020, 2026.
  *
  * Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with
  * the License. You may obtain a copy of the License at
@@ -101,6 +101,8 @@ public class Snapshot extends GenericModel {
   protected Long size;
   @SerializedName("snapshot_consistency_group")
   protected SnapshotConsistencyGroupReference snapshotConsistencyGroup;
+  @SerializedName("software_attachments")
+  protected List<SnapshotSoftwareAttachmentReference> softwareAttachments;
   @SerializedName("source_image")
   protected ImageReference sourceImage;
   @SerializedName("source_snapshot")
@@ -397,6 +399,17 @@ public class Snapshot extends GenericModel {
    */
   public SnapshotConsistencyGroupReference getSnapshotConsistencyGroup() {
     return snapshotConsistencyGroup;
+  }
+
+  /**
+   * Gets the softwareAttachments.
+   *
+   * The software attachments for this snapshot.
+   *
+   * @return the softwareAttachments
+   */
+  public List<SnapshotSoftwareAttachmentReference> getSoftwareAttachments() {
+    return softwareAttachments;
   }
 
   /**
