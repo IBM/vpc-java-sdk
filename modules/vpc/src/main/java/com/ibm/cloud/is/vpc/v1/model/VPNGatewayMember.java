@@ -1,5 +1,5 @@
 /*
- * (C) Copyright IBM Corp. 2023, 2024, 2025, 2026.
+ * (C) Copyright IBM Corp. 2020, 2026.
  *
  * Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with
  * the License. You may obtain a copy of the License at
@@ -80,12 +80,14 @@ public class VPNGatewayMember extends GenericModel {
   protected List<VPNGatewayMemberHealthReason> healthReasons;
   @SerializedName("health_state")
   protected String healthState;
+  protected String href;
+  protected String id;
   @SerializedName("lifecycle_reasons")
   protected List<VPNGatewayMemberLifecycleReason> lifecycleReasons;
   @SerializedName("lifecycle_state")
   protected String lifecycleState;
   @SerializedName("private_ip")
-  protected ReservedIPReference privateIp;
+  protected ReservedIPReferenceVPNGatewayMemberContext privateIp;
   @SerializedName("public_ip")
   protected IP publicIp;
   protected String role;
@@ -121,6 +123,28 @@ public class VPNGatewayMember extends GenericModel {
   }
 
   /**
+   * Gets the href.
+   *
+   * The URL for this VPN gateway member.
+   *
+   * @return the href
+   */
+  public String getHref() {
+    return href;
+  }
+
+  /**
+   * Gets the id.
+   *
+   * The unique identifier for this VPN gateway member.
+   *
+   * @return the id
+   */
+  public String getId() {
+    return id;
+  }
+
+  /**
    * Gets the lifecycleReasons.
    *
    * The reasons for the current `lifecycle_state` (if any).
@@ -151,7 +175,7 @@ public class VPNGatewayMember extends GenericModel {
    *
    * @return the privateIp
    */
-  public ReservedIPReference getPrivateIp() {
+  public ReservedIPReferenceVPNGatewayMemberContext getPrivateIp() {
     return privateIp;
   }
 

@@ -1,5 +1,5 @@
 /*
- * (C) Copyright IBM Corp. 2023, 2024, 2025, 2026.
+ * (C) Copyright IBM Corp. 2020, 2026.
  *
  * Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with
  * the License. You may obtain a copy of the License at
@@ -23,8 +23,8 @@ import com.ibm.cloud.sdk.core.service.model.GenericModel;
  * VPNGateway.
  *
  * Classes which extend this class:
- * - VPNGatewayPolicyMode
- * - VPNGatewayRouteMode
+ * - VPNGatewayRegionalAvailabilityMode
+ * - VPNGatewayZonalAvailabilityMode
  */
 public class VPNGateway extends GenericModel {
 
@@ -77,11 +77,21 @@ public class VPNGateway extends GenericModel {
   }
 
   /**
+   * The availability mode of the VPN gateway:
+   * - `regional`: The VPN gateway is deployed across multiple zones in the region. This mode
+   *   provides zone-level redundancy.
+   */
+  public interface AvailabilityMode {
+    /** regional. */
+    String REGIONAL = "regional";
+  }
+
+  /**
    * The mode for this VPN gateway.
    */
   public interface Mode {
-    /** policy. */
-    String POLICY = "policy";
+    /** route. */
+    String ROUTE = "route";
   }
 
   protected List<VPNGatewayConnectionReference> connections;
@@ -106,11 +116,13 @@ public class VPNGateway extends GenericModel {
   protected String resourceType;
   protected SubnetReference subnet;
   protected VPCReference vpc;
-  protected String mode;
+  @SerializedName("availability_mode")
+  protected String availabilityMode;
   @SerializedName("advertised_cidrs")
   protected List<String> advertisedCidrs;
   @SerializedName("local_asn")
   protected Long localAsn;
+  protected String mode;
 
   protected VPNGateway() { }
 
@@ -284,14 +296,16 @@ public class VPNGateway extends GenericModel {
   }
 
   /**
-   * Gets the mode.
+   * Gets the availabilityMode.
    *
-   * The mode for this VPN gateway.
+   * The availability mode of the VPN gateway:
+   * - `regional`: The VPN gateway is deployed across multiple zones in the region. This mode
+   *   provides zone-level redundancy.
    *
-   * @return the mode
+   * @return the availabilityMode
    */
-  public String getMode() {
-    return mode;
+  public String getAvailabilityMode() {
+    return availabilityMode;
   }
 
   /**
@@ -315,6 +329,17 @@ public class VPNGateway extends GenericModel {
    */
   public Long getLocalAsn() {
     return localAsn;
+  }
+
+  /**
+   * Gets the mode.
+   *
+   * The mode for this VPN gateway.
+   *
+   * @return the mode
+   */
+  public String getMode() {
+    return mode;
   }
 }
 

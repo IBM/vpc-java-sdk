@@ -1,5 +1,5 @@
 /*
- * (C) Copyright IBM Corp. 2023, 2024, 2025, 2026.
+ * (C) Copyright IBM Corp. 2020, 2026.
  *
  * Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with
  * the License. You may obtain a copy of the License at
@@ -35,11 +35,11 @@ public class VolumePatchTest {
   @Test
   public void testVolumePatch() throws Throwable {
     VolumeAllowedUsePatch volumeAllowedUsePatchModel = new VolumeAllowedUsePatch.Builder()
-      .apiVersion("2026-09-01")
+      .apiVersion("2026-10-06")
       .bareMetalServer("enable_secure_boot == true")
       .instance("gpu.count > 0 && enable_secure_boot == true")
       .build();
-    assertEquals(volumeAllowedUsePatchModel.apiVersion(), "2026-09-01");
+    assertEquals(volumeAllowedUsePatchModel.apiVersion(), "2026-10-06");
     assertEquals(volumeAllowedUsePatchModel.bareMetalServer(), "enable_secure_boot == true");
     assertEquals(volumeAllowedUsePatchModel.instance(), "gpu.count > 0 && enable_secure_boot == true");
 
@@ -79,7 +79,7 @@ public class VolumePatchTest {
   @Test
   public void testVolumePatchAsPatch() throws Throwable {
     VolumeAllowedUsePatch volumeAllowedUsePatchModel = new VolumeAllowedUsePatch.Builder()
-      .apiVersion("2026-09-01")
+      .apiVersion("2026-10-06")
       .bareMetalServer("enable_secure_boot == true")
       .instance("gpu.count > 0 && enable_secure_boot == true")
       .build();

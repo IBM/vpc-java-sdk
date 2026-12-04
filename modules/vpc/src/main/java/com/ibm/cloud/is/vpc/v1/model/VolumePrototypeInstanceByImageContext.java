@@ -1,5 +1,5 @@
 /*
- * (C) Copyright IBM Corp. 2023, 2024, 2025.
+ * (C) Copyright IBM Corp. 2020, 2026.
  *
  * Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with
  * the License. You may obtain a copy of the License at
@@ -255,10 +255,14 @@ public class VolumePrototypeInstanceByImageContext extends VolumePrototypeInstan
    * Gets the capacity.
    *
    * The capacity to use for the volume (in gigabytes). The specified value must be at least the image's
-   * `minimum_provisioned_size`, at most 250 gigabytes, and within the
-   * `boot_capacity` range of the volume's profile.
+   * `minimum_provisioned_size`, at most 250 gigabytes for
+   * `storage_generation: 1` or at most 32,000 gigabytes for `storage_generation: 2`, and within the `boot_capacity`
+   * range of the volume's profile.
    *
-   * If unspecified, the capacity will be the image's `minimum_provisioned_size`.
+   * If unspecified, the capacity will depend on the image:
+   * - When using a system-provided image, 100 gigabytes or the `minimum_provisioned_size`
+   *   of the image, whichever is larger.
+   * - When using a custom image, the `minimum_provisioned_size` of the image.
    *
    * @return the capacity
    */

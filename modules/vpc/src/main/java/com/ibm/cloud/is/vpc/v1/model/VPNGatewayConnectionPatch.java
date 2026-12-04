@@ -1,5 +1,5 @@
 /*
- * (C) Copyright IBM Corp. 2023, 2024, 2025, 2026.
+ * (C) Copyright IBM Corp. 2020, 2026.
  *
  * Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with
  * the License. You may obtain a copy of the License at
@@ -314,8 +314,15 @@ public class VPNGatewayConnectionPatch extends GenericModel {
    * Gets the distributeTraffic.
    *
    * Indicates whether the traffic is distributed between the `up` tunnels of the VPN gateway connection when the VPC
-   * route's next hop is a VPN connection. If `false`, the traffic is only routed through the `up` tunnel with the lower
-   * `public_ip` address. Before enabling it on VPN connections to on-prem private networks, review
+   * route's next hop is a VPN connection.
+   *
+   * For a `zonal` VPN gateway, if `false`, the traffic is only routed through the `up` tunnel with the lower
+   * `public_ip` address.
+   *
+   * For a `regional` VPN gateway, if `true`, traffic is distributed across both VPN members (ECMP mode). If `false`,
+   * only the first member of the VPN gateway handles all the traffic (deterministic mode).
+   *
+   * Before enabling it on VPN connections to on-prem private networks, review
    * [distributing traffic
    * restrictions](https://cloud.ibm.com/docs/vpc?topic=vpc-vpn-limitations#distributing-traffic-restrictions).
    *

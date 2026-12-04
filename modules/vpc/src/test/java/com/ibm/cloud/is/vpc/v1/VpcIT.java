@@ -1,5 +1,5 @@
 /*
- * (C) Copyright IBM Corp. 2023, 2024, 2025, 2026.
+ * (C) Copyright IBM Corp. 2020, 2026.
  *
  * Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with
  * the License. You may obtain a copy of the License at
@@ -658,6 +658,7 @@ import com.ibm.cloud.is.vpc.v1.model.GetShareSourceOptions;
 import com.ibm.cloud.is.vpc.v1.model.GetSnapshotCloneOptions;
 import com.ibm.cloud.is.vpc.v1.model.GetSnapshotConsistencyGroupOptions;
 import com.ibm.cloud.is.vpc.v1.model.GetSnapshotOptions;
+import com.ibm.cloud.is.vpc.v1.model.GetSnapshotSoftwareAttachmentOptions;
 import com.ibm.cloud.is.vpc.v1.model.GetSubnetNetworkAclOptions;
 import com.ibm.cloud.is.vpc.v1.model.GetSubnetOptions;
 import com.ibm.cloud.is.vpc.v1.model.GetSubnetPublicGatewayOptions;
@@ -668,6 +669,7 @@ import com.ibm.cloud.is.vpc.v1.model.GetVirtualNetworkInterfaceOptions;
 import com.ibm.cloud.is.vpc.v1.model.GetVolumeJobOptions;
 import com.ibm.cloud.is.vpc.v1.model.GetVolumeOptions;
 import com.ibm.cloud.is.vpc.v1.model.GetVolumeProfileOptions;
+import com.ibm.cloud.is.vpc.v1.model.GetVolumeSoftwareAttachmentOptions;
 import com.ibm.cloud.is.vpc.v1.model.GetVpcAddressPrefixOptions;
 import com.ibm.cloud.is.vpc.v1.model.GetVpcDefaultNetworkAclOptions;
 import com.ibm.cloud.is.vpc.v1.model.GetVpcDefaultRoutingTableOptions;
@@ -678,6 +680,7 @@ import com.ibm.cloud.is.vpc.v1.model.GetVpcRouteOptions;
 import com.ibm.cloud.is.vpc.v1.model.GetVpcRoutingTableOptions;
 import com.ibm.cloud.is.vpc.v1.model.GetVpcRoutingTableRouteOptions;
 import com.ibm.cloud.is.vpc.v1.model.GetVpnGatewayConnectionOptions;
+import com.ibm.cloud.is.vpc.v1.model.GetVpnGatewayMemberOptions;
 import com.ibm.cloud.is.vpc.v1.model.GetVpnGatewayOptions;
 import com.ibm.cloud.is.vpc.v1.model.GetVpnGatewayServiceConnectionOptions;
 import com.ibm.cloud.is.vpc.v1.model.GetVpnServerClientConfigurationOptions;
@@ -1116,6 +1119,7 @@ import com.ibm.cloud.is.vpc.v1.model.ListSharesOptions;
 import com.ibm.cloud.is.vpc.v1.model.ListSnapshotClonesOptions;
 import com.ibm.cloud.is.vpc.v1.model.ListSnapshotConsistencyGroupsOptions;
 import com.ibm.cloud.is.vpc.v1.model.ListSnapshotInstanceProfilesOptions;
+import com.ibm.cloud.is.vpc.v1.model.ListSnapshotSoftwareAttachmentsOptions;
 import com.ibm.cloud.is.vpc.v1.model.ListSnapshotsOptions;
 import com.ibm.cloud.is.vpc.v1.model.ListSubnetReservedIpsOptions;
 import com.ibm.cloud.is.vpc.v1.model.ListSubnetsOptions;
@@ -1124,6 +1128,7 @@ import com.ibm.cloud.is.vpc.v1.model.ListVirtualNetworkInterfacesOptions;
 import com.ibm.cloud.is.vpc.v1.model.ListVolumeInstanceProfilesOptions;
 import com.ibm.cloud.is.vpc.v1.model.ListVolumeJobsOptions;
 import com.ibm.cloud.is.vpc.v1.model.ListVolumeProfilesOptions;
+import com.ibm.cloud.is.vpc.v1.model.ListVolumeSoftwareAttachmentsOptions;
 import com.ibm.cloud.is.vpc.v1.model.ListVolumesOptions;
 import com.ibm.cloud.is.vpc.v1.model.ListVpcAddressPrefixesOptions;
 import com.ibm.cloud.is.vpc.v1.model.ListVpcDnsResolutionBindingsOptions;
@@ -1135,6 +1140,7 @@ import com.ibm.cloud.is.vpc.v1.model.ListVpnGatewayAdvertisedCidrsOptions;
 import com.ibm.cloud.is.vpc.v1.model.ListVpnGatewayConnectionsLocalCidrsOptions;
 import com.ibm.cloud.is.vpc.v1.model.ListVpnGatewayConnectionsOptions;
 import com.ibm.cloud.is.vpc.v1.model.ListVpnGatewayConnectionsPeerCidrsOptions;
+import com.ibm.cloud.is.vpc.v1.model.ListVpnGatewayMembersOptions;
 import com.ibm.cloud.is.vpc.v1.model.ListVpnGatewayServiceConnectionsOptions;
 import com.ibm.cloud.is.vpc.v1.model.ListVpnGatewaysOptions;
 import com.ibm.cloud.is.vpc.v1.model.ListVpnServerClientsOptions;
@@ -1447,6 +1453,7 @@ import com.ibm.cloud.is.vpc.v1.model.ReplaceBareMetalServerInitializationOptions
 import com.ibm.cloud.is.vpc.v1.model.ReplaceLoadBalancerPoolMembersOptions;
 import com.ibm.cloud.is.vpc.v1.model.ReplaceSubnetNetworkAclOptions;
 import com.ibm.cloud.is.vpc.v1.model.ReplaceSubnetRoutingTableOptions;
+import com.ibm.cloud.is.vpc.v1.model.ReplaceVpnGatewayMemberOptions;
 import com.ibm.cloud.is.vpc.v1.model.Reservation;
 import com.ibm.cloud.is.vpc.v1.model.ReservationCapacity;
 import com.ibm.cloud.is.vpc.v1.model.ReservationCapacityPatch;
@@ -1476,6 +1483,7 @@ import com.ibm.cloud.is.vpc.v1.model.ReservedIPCollectionInstanceNetworkInterfac
 import com.ibm.cloud.is.vpc.v1.model.ReservedIPCollectionVirtualNetworkInterfaceContext;
 import com.ibm.cloud.is.vpc.v1.model.ReservedIPPatch;
 import com.ibm.cloud.is.vpc.v1.model.ReservedIPReference;
+import com.ibm.cloud.is.vpc.v1.model.ReservedIPReferenceVPNGatewayMemberContext;
 import com.ibm.cloud.is.vpc.v1.model.ReservedIPTarget;
 import com.ibm.cloud.is.vpc.v1.model.ReservedIPTargetBareMetalServerNetworkInterfaceReferenceTargetContext;
 import com.ibm.cloud.is.vpc.v1.model.ReservedIPTargetEndpointGatewayReference;
@@ -1713,6 +1721,14 @@ import com.ibm.cloud.is.vpc.v1.model.SnapshotPrototypeSnapshotBySourceVolume;
 import com.ibm.cloud.is.vpc.v1.model.SnapshotPrototypeSnapshotConsistencyGroupContext;
 import com.ibm.cloud.is.vpc.v1.model.SnapshotReference;
 import com.ibm.cloud.is.vpc.v1.model.SnapshotRemote;
+import com.ibm.cloud.is.vpc.v1.model.SnapshotSoftwareAttachment;
+import com.ibm.cloud.is.vpc.v1.model.SnapshotSoftwareAttachmentCatalogOffering;
+import com.ibm.cloud.is.vpc.v1.model.SnapshotSoftwareAttachmentCollection;
+import com.ibm.cloud.is.vpc.v1.model.SnapshotSoftwareAttachmentEntitlement;
+import com.ibm.cloud.is.vpc.v1.model.SnapshotSoftwareAttachmentEntitlementLicensableSoftware;
+import com.ibm.cloud.is.vpc.v1.model.SnapshotSoftwareAttachmentEntitlementLicensableSoftwareVendor;
+import com.ibm.cloud.is.vpc.v1.model.SnapshotSoftwareAttachmentPatch;
+import com.ibm.cloud.is.vpc.v1.model.SnapshotSoftwareAttachmentReference;
 import com.ibm.cloud.is.vpc.v1.model.SnapshotSourceSnapshot;
 import com.ibm.cloud.is.vpc.v1.model.SnapshotsPager;
 import com.ibm.cloud.is.vpc.v1.model.StartBareMetalServerOptions;
@@ -1797,11 +1813,13 @@ import com.ibm.cloud.is.vpc.v1.model.UpdateShareOptions;
 import com.ibm.cloud.is.vpc.v1.model.UpdateShareSnapshotOptions;
 import com.ibm.cloud.is.vpc.v1.model.UpdateSnapshotConsistencyGroupOptions;
 import com.ibm.cloud.is.vpc.v1.model.UpdateSnapshotOptions;
+import com.ibm.cloud.is.vpc.v1.model.UpdateSnapshotSoftwareAttachmentOptions;
 import com.ibm.cloud.is.vpc.v1.model.UpdateSubnetOptions;
 import com.ibm.cloud.is.vpc.v1.model.UpdateSubnetReservedIpOptions;
 import com.ibm.cloud.is.vpc.v1.model.UpdateVirtualNetworkInterfaceOptions;
 import com.ibm.cloud.is.vpc.v1.model.UpdateVolumeJobOptions;
 import com.ibm.cloud.is.vpc.v1.model.UpdateVolumeOptions;
+import com.ibm.cloud.is.vpc.v1.model.UpdateVolumeSoftwareAttachmentOptions;
 import com.ibm.cloud.is.vpc.v1.model.UpdateVpcAddressPrefixOptions;
 import com.ibm.cloud.is.vpc.v1.model.UpdateVpcDnsResolutionBindingOptions;
 import com.ibm.cloud.is.vpc.v1.model.UpdateVpcOptions;
@@ -1926,20 +1944,33 @@ import com.ibm.cloud.is.vpc.v1.model.VPNGatewayConnectionTunnelStatusReason;
 import com.ibm.cloud.is.vpc.v1.model.VPNGatewayHealthReason;
 import com.ibm.cloud.is.vpc.v1.model.VPNGatewayLifecycleReason;
 import com.ibm.cloud.is.vpc.v1.model.VPNGatewayMember;
+import com.ibm.cloud.is.vpc.v1.model.VPNGatewayMemberCollection;
 import com.ibm.cloud.is.vpc.v1.model.VPNGatewayMemberHealthReason;
 import com.ibm.cloud.is.vpc.v1.model.VPNGatewayMemberLifecycleReason;
+import com.ibm.cloud.is.vpc.v1.model.VPNGatewayMemberPrivateIPPrototype;
+import com.ibm.cloud.is.vpc.v1.model.VPNGatewayMemberPrivateIPPrototypeReservedIPPrototypeVPNGatewayContext;
+import com.ibm.cloud.is.vpc.v1.model.VPNGatewayMemberPrototype;
 import com.ibm.cloud.is.vpc.v1.model.VPNGatewayPatch;
-import com.ibm.cloud.is.vpc.v1.model.VPNGatewayPolicyMode;
 import com.ibm.cloud.is.vpc.v1.model.VPNGatewayPrototype;
-import com.ibm.cloud.is.vpc.v1.model.VPNGatewayPrototypeVPNGatewayPolicyModePrototype;
-import com.ibm.cloud.is.vpc.v1.model.VPNGatewayPrototypeVPNGatewayRouteModePrototype;
-import com.ibm.cloud.is.vpc.v1.model.VPNGatewayRouteMode;
+import com.ibm.cloud.is.vpc.v1.model.VPNGatewayPrototypeVPNGatewayRegionalAvailabilityModeByMember;
+import com.ibm.cloud.is.vpc.v1.model.VPNGatewayPrototypeVPNGatewayRegionalAvailabilityModeByMemberVPNGatewayRegionalAvailabilityModeByMemberVPNGatewayRouteModePrototype;
+import com.ibm.cloud.is.vpc.v1.model.VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMember;
+import com.ibm.cloud.is.vpc.v1.model.VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMemberVPNGatewayZonalAvailabilityModeByMemberVPNGatewayPolicyModePrototype;
+import com.ibm.cloud.is.vpc.v1.model.VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMemberVPNGatewayZonalAvailabilityModeByMemberVPNGatewayRouteModePrototype;
+import com.ibm.cloud.is.vpc.v1.model.VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnet;
+import com.ibm.cloud.is.vpc.v1.model.VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayPolicyModePrototype;
+import com.ibm.cloud.is.vpc.v1.model.VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayRouteModePrototype;
+import com.ibm.cloud.is.vpc.v1.model.VPNGatewayRegionalAvailabilityMode;
+import com.ibm.cloud.is.vpc.v1.model.VPNGatewayRegionalAvailabilityModeVPNGatewayRouteMode;
 import com.ibm.cloud.is.vpc.v1.model.VPNGatewayServiceConnection;
 import com.ibm.cloud.is.vpc.v1.model.VPNGatewayServiceConnectionCollection;
 import com.ibm.cloud.is.vpc.v1.model.VPNGatewayServiceConnectionCreator;
 import com.ibm.cloud.is.vpc.v1.model.VPNGatewayServiceConnectionCreatorTransitGatewayReference;
 import com.ibm.cloud.is.vpc.v1.model.VPNGatewayServiceConnectionLifecycleReason;
 import com.ibm.cloud.is.vpc.v1.model.VPNGatewayServiceConnectionStatusReason;
+import com.ibm.cloud.is.vpc.v1.model.VPNGatewayZonalAvailabilityMode;
+import com.ibm.cloud.is.vpc.v1.model.VPNGatewayZonalAvailabilityModeVPNGatewayPolicyMode;
+import com.ibm.cloud.is.vpc.v1.model.VPNGatewayZonalAvailabilityModeVPNGatewayRouteMode;
 import com.ibm.cloud.is.vpc.v1.model.VPNServer;
 import com.ibm.cloud.is.vpc.v1.model.VPNServerAuthentication;
 import com.ibm.cloud.is.vpc.v1.model.VPNServerAuthenticationByCertificate;
@@ -2060,6 +2091,14 @@ import com.ibm.cloud.is.vpc.v1.model.VolumePrototypeVolumeBySourceSnapshot;
 import com.ibm.cloud.is.vpc.v1.model.VolumeReference;
 import com.ibm.cloud.is.vpc.v1.model.VolumeReferenceVolumeAttachmentContext;
 import com.ibm.cloud.is.vpc.v1.model.VolumeRemote;
+import com.ibm.cloud.is.vpc.v1.model.VolumeSoftwareAttachment;
+import com.ibm.cloud.is.vpc.v1.model.VolumeSoftwareAttachmentCatalogOffering;
+import com.ibm.cloud.is.vpc.v1.model.VolumeSoftwareAttachmentCollection;
+import com.ibm.cloud.is.vpc.v1.model.VolumeSoftwareAttachmentEntitlement;
+import com.ibm.cloud.is.vpc.v1.model.VolumeSoftwareAttachmentEntitlementLicensableSoftware;
+import com.ibm.cloud.is.vpc.v1.model.VolumeSoftwareAttachmentEntitlementLicensableSoftwareVendor;
+import com.ibm.cloud.is.vpc.v1.model.VolumeSoftwareAttachmentPatch;
+import com.ibm.cloud.is.vpc.v1.model.VolumeSoftwareAttachmentReference;
 import com.ibm.cloud.is.vpc.v1.model.VolumeStatusReason;
 import com.ibm.cloud.is.vpc.v1.model.VolumesPager;
 import com.ibm.cloud.is.vpc.v1.model.VpcAddressPrefixesPager;
@@ -2105,6 +2144,7 @@ public class VpcIT extends SdkIntegrationTestBase {
   final HashMap<String, InputStream> mockStreamMap = TestUtilities.createMockStreamMap();
   final List<FileWithMetadata> mockListFileWithMetadata = TestUtilities.creatMockListFileWithMetadata();
 
+  String version = "2026-10-06";
   /**
    * This method provides our config filename to the base class.
    */
@@ -2120,7 +2160,7 @@ public class VpcIT extends SdkIntegrationTestBase {
       return;
     }
 
-    service = Vpc.newInstance();
+    service = Vpc.newInstance(version);
     assertNotNull(service);
     assertNotNull(service.getServiceUrl());
 
@@ -5685,7 +5725,7 @@ public class VpcIT extends SdkIntegrationTestBase {
   public void testCreateImage() throws Exception {
     try {
       ImageAllowedUsePrototype imageAllowedUsePrototypeModel = new ImageAllowedUsePrototype.Builder()
-        .apiVersion("2026-09-01")
+        .apiVersion("2026-10-06")
         .bareMetalServer("enable_secure_boot == true")
         .instance("gpu.count > 0 && enable_secure_boot == true")
         .build();
@@ -5763,7 +5803,7 @@ public class VpcIT extends SdkIntegrationTestBase {
   public void testUpdateImage() throws Exception {
     try {
       ImageAllowedUsePatch imageAllowedUsePatchModel = new ImageAllowedUsePatch.Builder()
-        .apiVersion("2026-09-01")
+        .apiVersion("2026-10-06")
         .bareMetalServer("enable_secure_boot == true")
         .instance("gpu.count > 0 && enable_secure_boot == true")
         .build();
@@ -6971,7 +7011,7 @@ public class VpcIT extends SdkIntegrationTestBase {
         .build();
 
       VolumeAllowedUsePrototype volumeAllowedUsePrototypeModel = new VolumeAllowedUsePrototype.Builder()
-        .apiVersion("2026-09-01")
+        .apiVersion("2026-10-06")
         .bareMetalServer("enable_secure_boot == true")
         .instance("gpu.count > 0 && enable_secure_boot == true")
         .build();
@@ -7404,7 +7444,7 @@ public class VpcIT extends SdkIntegrationTestBase {
         .build();
 
       VolumeAllowedUsePrototype volumeAllowedUsePrototypeModel = new VolumeAllowedUsePrototype.Builder()
-        .apiVersion("2026-09-01")
+        .apiVersion("2026-10-06")
         .bareMetalServer("enable_secure_boot == true")
         .instance("gpu.count > 0 && enable_secure_boot == true")
         .build();
@@ -7662,7 +7702,7 @@ public class VpcIT extends SdkIntegrationTestBase {
         .build();
 
       VolumeAllowedUsePrototype volumeAllowedUsePrototypeModel = new VolumeAllowedUsePrototype.Builder()
-        .apiVersion("2026-09-01")
+        .apiVersion("2026-10-06")
         .bareMetalServer("enable_secure_boot == true")
         .instance("gpu.count > 0 && enable_secure_boot == true")
         .build();
@@ -12697,7 +12737,7 @@ public class VpcIT extends SdkIntegrationTestBase {
   public void testCreateSnapshot() throws Exception {
     try {
       SnapshotAllowedUsePrototype snapshotAllowedUsePrototypeModel = new SnapshotAllowedUsePrototype.Builder()
-        .apiVersion("2026-09-01")
+        .apiVersion("2026-10-06")
         .bareMetalServer("enable_secure_boot == true")
         .instance("gpu.count > 0 && enable_secure_boot == true")
         .build();
@@ -12772,7 +12812,7 @@ public class VpcIT extends SdkIntegrationTestBase {
   public void testUpdateSnapshot() throws Exception {
     try {
       SnapshotAllowedUsePatch snapshotAllowedUsePatchModel = new SnapshotAllowedUsePatch.Builder()
-        .apiVersion("2026-09-01")
+        .apiVersion("2026-10-06")
         .bareMetalServer("enable_secure_boot == true")
         .instance("gpu.count > 0 && enable_secure_boot == true")
         .build();
@@ -12930,6 +12970,80 @@ public class VpcIT extends SdkIntegrationTestBase {
   }
 
   @Test(dependsOnMethods = { "testListSnapshotInstanceProfiles" })
+  public void testListSnapshotSoftwareAttachments() throws Exception {
+    try {
+      ListSnapshotSoftwareAttachmentsOptions listSnapshotSoftwareAttachmentsOptions = new ListSnapshotSoftwareAttachmentsOptions.Builder()
+        .snapshotId("testString")
+        .build();
+
+      // Invoke operation
+      Response<SnapshotSoftwareAttachmentCollection> response = service.listSnapshotSoftwareAttachments(listSnapshotSoftwareAttachmentsOptions).execute();
+      // Validate response
+      assertNotNull(response);
+      assertEquals(response.getStatusCode(), 200);
+
+      SnapshotSoftwareAttachmentCollection snapshotSoftwareAttachmentCollectionResult = response.getResult();
+      assertNotNull(snapshotSoftwareAttachmentCollectionResult);
+
+    } catch (ServiceResponseException e) {
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+    }
+  }
+
+  @Test(dependsOnMethods = { "testListSnapshotSoftwareAttachments" })
+  public void testGetSnapshotSoftwareAttachment() throws Exception {
+    try {
+      GetSnapshotSoftwareAttachmentOptions getSnapshotSoftwareAttachmentOptions = new GetSnapshotSoftwareAttachmentOptions.Builder()
+        .snapshotId("testString")
+        .id("testString")
+        .build();
+
+      // Invoke operation
+      Response<SnapshotSoftwareAttachment> response = service.getSnapshotSoftwareAttachment(getSnapshotSoftwareAttachmentOptions).execute();
+      // Validate response
+      assertNotNull(response);
+      assertEquals(response.getStatusCode(), 200);
+
+      SnapshotSoftwareAttachment snapshotSoftwareAttachmentResult = response.getResult();
+      assertNotNull(snapshotSoftwareAttachmentResult);
+
+    } catch (ServiceResponseException e) {
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+    }
+  }
+
+  @Test(dependsOnMethods = { "testGetSnapshotSoftwareAttachment" })
+  public void testUpdateSnapshotSoftwareAttachment() throws Exception {
+    try {
+      SnapshotSoftwareAttachmentPatch snapshotSoftwareAttachmentPatchModel = new SnapshotSoftwareAttachmentPatch.Builder()
+        .name("my-software-attachment-patch")
+        .build();
+      Map<String, Object> snapshotSoftwareAttachmentPatchModelAsPatch = snapshotSoftwareAttachmentPatchModel.asPatch();
+
+      UpdateSnapshotSoftwareAttachmentOptions updateSnapshotSoftwareAttachmentOptions = new UpdateSnapshotSoftwareAttachmentOptions.Builder()
+        .snapshotId("testString")
+        .id("testString")
+        .snapshotSoftwareAttachmentPatch(snapshotSoftwareAttachmentPatchModelAsPatch)
+        .build();
+
+      // Invoke operation
+      Response<SnapshotSoftwareAttachment> response = service.updateSnapshotSoftwareAttachment(updateSnapshotSoftwareAttachmentOptions).execute();
+      // Validate response
+      assertNotNull(response);
+      assertEquals(response.getStatusCode(), 200);
+
+      SnapshotSoftwareAttachment snapshotSoftwareAttachmentResult = response.getResult();
+      assertNotNull(snapshotSoftwareAttachmentResult);
+
+    } catch (ServiceResponseException e) {
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+    }
+  }
+
+  @Test(dependsOnMethods = { "testUpdateSnapshotSoftwareAttachment" })
   public void testListSubnets() throws Exception {
     try {
       ListSubnetsOptions listSubnetsOptions = new ListSubnetsOptions.Builder()
@@ -14008,7 +14122,7 @@ public class VpcIT extends SdkIntegrationTestBase {
   public void testUpdateVolume() throws Exception {
     try {
       VolumeAllowedUsePatch volumeAllowedUsePatchModel = new VolumeAllowedUsePatch.Builder()
-        .apiVersion("2026-09-01")
+        .apiVersion("2026-10-06")
         .bareMetalServer("enable_secure_boot == true")
         .instance("gpu.count > 0 && enable_secure_boot == true")
         .build();
@@ -14278,6 +14392,80 @@ public class VpcIT extends SdkIntegrationTestBase {
   }
 
   @Test(dependsOnMethods = { "testCancelVolumeJob" })
+  public void testListVolumeSoftwareAttachments() throws Exception {
+    try {
+      ListVolumeSoftwareAttachmentsOptions listVolumeSoftwareAttachmentsOptions = new ListVolumeSoftwareAttachmentsOptions.Builder()
+        .volumeId("testString")
+        .build();
+
+      // Invoke operation
+      Response<VolumeSoftwareAttachmentCollection> response = service.listVolumeSoftwareAttachments(listVolumeSoftwareAttachmentsOptions).execute();
+      // Validate response
+      assertNotNull(response);
+      assertEquals(response.getStatusCode(), 200);
+
+      VolumeSoftwareAttachmentCollection volumeSoftwareAttachmentCollectionResult = response.getResult();
+      assertNotNull(volumeSoftwareAttachmentCollectionResult);
+
+    } catch (ServiceResponseException e) {
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+    }
+  }
+
+  @Test(dependsOnMethods = { "testListVolumeSoftwareAttachments" })
+  public void testGetVolumeSoftwareAttachment() throws Exception {
+    try {
+      GetVolumeSoftwareAttachmentOptions getVolumeSoftwareAttachmentOptions = new GetVolumeSoftwareAttachmentOptions.Builder()
+        .volumeId("testString")
+        .id("testString")
+        .build();
+
+      // Invoke operation
+      Response<VolumeSoftwareAttachment> response = service.getVolumeSoftwareAttachment(getVolumeSoftwareAttachmentOptions).execute();
+      // Validate response
+      assertNotNull(response);
+      assertEquals(response.getStatusCode(), 200);
+
+      VolumeSoftwareAttachment volumeSoftwareAttachmentResult = response.getResult();
+      assertNotNull(volumeSoftwareAttachmentResult);
+
+    } catch (ServiceResponseException e) {
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+    }
+  }
+
+  @Test(dependsOnMethods = { "testGetVolumeSoftwareAttachment" })
+  public void testUpdateVolumeSoftwareAttachment() throws Exception {
+    try {
+      VolumeSoftwareAttachmentPatch volumeSoftwareAttachmentPatchModel = new VolumeSoftwareAttachmentPatch.Builder()
+        .name("my-software-attachment-patch")
+        .build();
+      Map<String, Object> volumeSoftwareAttachmentPatchModelAsPatch = volumeSoftwareAttachmentPatchModel.asPatch();
+
+      UpdateVolumeSoftwareAttachmentOptions updateVolumeSoftwareAttachmentOptions = new UpdateVolumeSoftwareAttachmentOptions.Builder()
+        .volumeId("testString")
+        .id("testString")
+        .volumeSoftwareAttachmentPatch(volumeSoftwareAttachmentPatchModelAsPatch)
+        .build();
+
+      // Invoke operation
+      Response<VolumeSoftwareAttachment> response = service.updateVolumeSoftwareAttachment(updateVolumeSoftwareAttachmentOptions).execute();
+      // Validate response
+      assertNotNull(response);
+      assertEquals(response.getStatusCode(), 200);
+
+      VolumeSoftwareAttachment volumeSoftwareAttachmentResult = response.getResult();
+      assertNotNull(volumeSoftwareAttachmentResult);
+
+    } catch (ServiceResponseException e) {
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+    }
+  }
+
+  @Test(dependsOnMethods = { "testUpdateVolumeSoftwareAttachment" })
   public void testListVpcs() throws Exception {
     try {
       ListVpcsOptions listVpcsOptions = new ListVpcsOptions.Builder()
@@ -15770,10 +15958,19 @@ public class VpcIT extends SdkIntegrationTestBase {
         .id("0717-7ec86020-1c6e-4889-b3f0-a15f2e50f87e")
         .build();
 
-      VPNGatewayPrototypeVPNGatewayRouteModePrototype vpnGatewayPrototypeModel = new VPNGatewayPrototypeVPNGatewayRouteModePrototype.Builder()
+      VPNGatewayMemberPrivateIPPrototypeReservedIPPrototypeVPNGatewayContext vpnGatewayMemberPrivateIpPrototypeModel = new VPNGatewayMemberPrivateIPPrototypeReservedIPPrototypeVPNGatewayContext.Builder()
+        .subnet(subnetIdentityModel)
+        .build();
+
+      VPNGatewayMemberPrototype vpnGatewayMemberPrototypeModel = new VPNGatewayMemberPrototype.Builder()
+        .privateIp(vpnGatewayMemberPrivateIpPrototypeModel)
+        .build();
+
+      VPNGatewayPrototypeVPNGatewayRegionalAvailabilityModeByMemberVPNGatewayRegionalAvailabilityModeByMemberVPNGatewayRouteModePrototype vpnGatewayPrototypeModel = new VPNGatewayPrototypeVPNGatewayRegionalAvailabilityModeByMemberVPNGatewayRegionalAvailabilityModeByMemberVPNGatewayRouteModePrototype.Builder()
         .name("my-vpn-gateway")
         .resourceGroup(resourceGroupIdentityModel)
-        .subnet(subnetIdentityModel)
+        .availabilityMode("regional")
+        .members(java.util.Arrays.asList(vpnGatewayMemberPrototypeModel))
         .advertisedCidrs(java.util.Arrays.asList("192.168.3.0/24"))
         .localAsn(Long.valueOf("64520"))
         .mode("route")
@@ -15824,6 +16021,7 @@ public class VpcIT extends SdkIntegrationTestBase {
   public void testUpdateVpnGateway() throws Exception {
     try {
       VPNGatewayPatch vpnGatewayPatchModel = new VPNGatewayPatch.Builder()
+        .availabilityMode("regional")
         .localAsn(Long.valueOf("64520"))
         .name("my-vpn-gateway")
         .build();
@@ -16249,6 +16447,83 @@ public class VpcIT extends SdkIntegrationTestBase {
   }
 
   @Test(dependsOnMethods = { "testAddVpnGatewayConnectionsPeerCidr" })
+  public void testListVpnGatewayMembers() throws Exception {
+    try {
+      ListVpnGatewayMembersOptions listVpnGatewayMembersOptions = new ListVpnGatewayMembersOptions.Builder()
+        .vpnGatewayId("testString")
+        .build();
+
+      // Invoke operation
+      Response<VPNGatewayMemberCollection> response = service.listVpnGatewayMembers(listVpnGatewayMembersOptions).execute();
+      // Validate response
+      assertNotNull(response);
+      assertEquals(response.getStatusCode(), 200);
+
+      VPNGatewayMemberCollection vpnGatewayMemberCollectionResult = response.getResult();
+      assertNotNull(vpnGatewayMemberCollectionResult);
+
+    } catch (ServiceResponseException e) {
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+    }
+  }
+
+  @Test(dependsOnMethods = { "testListVpnGatewayMembers" })
+  public void testGetVpnGatewayMember() throws Exception {
+    try {
+      GetVpnGatewayMemberOptions getVpnGatewayMemberOptions = new GetVpnGatewayMemberOptions.Builder()
+        .vpnGatewayId("testString")
+        .id("testString")
+        .build();
+
+      // Invoke operation
+      Response<VPNGatewayMember> response = service.getVpnGatewayMember(getVpnGatewayMemberOptions).execute();
+      // Validate response
+      assertNotNull(response);
+      assertEquals(response.getStatusCode(), 200);
+
+      VPNGatewayMember vpnGatewayMemberResult = response.getResult();
+      assertNotNull(vpnGatewayMemberResult);
+
+    } catch (ServiceResponseException e) {
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+    }
+  }
+
+  @Test(dependsOnMethods = { "testGetVpnGatewayMember" })
+  public void testReplaceVpnGatewayMember() throws Exception {
+    try {
+      SubnetIdentityById subnetIdentityModel = new SubnetIdentityById.Builder()
+        .id("0717-7ec86020-1c6e-4889-b3f0-a15f2e50f87e")
+        .build();
+
+      VPNGatewayMemberPrivateIPPrototypeReservedIPPrototypeVPNGatewayContext vpnGatewayMemberPrivateIpPrototypeModel = new VPNGatewayMemberPrivateIPPrototypeReservedIPPrototypeVPNGatewayContext.Builder()
+        .subnet(subnetIdentityModel)
+        .build();
+
+      ReplaceVpnGatewayMemberOptions replaceVpnGatewayMemberOptions = new ReplaceVpnGatewayMemberOptions.Builder()
+        .vpnGatewayId("testString")
+        .id("testString")
+        .privateIp(vpnGatewayMemberPrivateIpPrototypeModel)
+        .build();
+
+      // Invoke operation
+      Response<VPNGatewayMember> response = service.replaceVpnGatewayMember(replaceVpnGatewayMemberOptions).execute();
+      // Validate response
+      assertNotNull(response);
+      assertEquals(response.getStatusCode(), 202);
+
+      VPNGatewayMember vpnGatewayMemberResult = response.getResult();
+      assertNotNull(vpnGatewayMemberResult);
+
+    } catch (ServiceResponseException e) {
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+    }
+  }
+
+  @Test(dependsOnMethods = { "testReplaceVpnGatewayMember" })
   public void testListVpnGatewayServiceConnections() throws Exception {
     try {
       ListVpnGatewayServiceConnectionsOptions listVpnGatewayServiceConnectionsOptions = new ListVpnGatewayServiceConnectionsOptions.Builder()

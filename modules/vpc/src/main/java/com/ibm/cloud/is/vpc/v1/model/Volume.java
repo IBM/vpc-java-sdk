@@ -1,5 +1,5 @@
 /*
- * (C) Copyright IBM Corp. 2023, 2024, 2025, 2026.
+ * (C) Copyright IBM Corp. 2020, 2026.
  *
  * Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with
  * the License. You may obtain a copy of the License at
@@ -163,6 +163,8 @@ public class Volume extends GenericModel {
   protected ResourceGroupReference resourceGroup;
   @SerializedName("resource_type")
   protected String resourceType;
+  @SerializedName("software_attachments")
+  protected List<VolumeSoftwareAttachmentReference> softwareAttachments;
   @SerializedName("source_image")
   protected ImageReference sourceImage;
   @SerializedName("source_snapshot")
@@ -464,6 +466,17 @@ public class Volume extends GenericModel {
    */
   public String getResourceType() {
     return resourceType;
+  }
+
+  /**
+   * Gets the softwareAttachments.
+   *
+   * The software attachments for this volume.
+   *
+   * @return the softwareAttachments
+   */
+  public List<VolumeSoftwareAttachmentReference> getSoftwareAttachments() {
+    return softwareAttachments;
   }
 
   /**

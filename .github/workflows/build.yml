@@ -13,6 +13,9 @@ on:
   workflow_dispatch:
     # Allow workflow to be triggered manually.
 
+permissions:
+  contents: read
+
 jobs:
   build:
     name: build-test (java ${{matrix.java-version}})

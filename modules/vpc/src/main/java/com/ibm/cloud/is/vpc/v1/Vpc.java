@@ -1,5 +1,5 @@
 /*
- * (C) Copyright IBM Corp. 2023, 2024, 2025, 2026.
+ * (C) Copyright IBM Corp. 2020, 2026.
  *
  * Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with
  * the License. You may obtain a copy of the License at
@@ -12,7 +12,7 @@
  */
 
 /*
- * IBM OpenAPI SDK Code Generator Version: 3.116.0-df613dbc-20260803-154903
+ * IBM OpenAPI SDK Code Generator Version: 3.117.1-c28a0a4f-20260924-094841
  */
 
 package com.ibm.cloud.is.vpc.v1;
@@ -316,6 +316,7 @@ import com.ibm.cloud.is.vpc.v1.model.GetShareSourceOptions;
 import com.ibm.cloud.is.vpc.v1.model.GetSnapshotCloneOptions;
 import com.ibm.cloud.is.vpc.v1.model.GetSnapshotConsistencyGroupOptions;
 import com.ibm.cloud.is.vpc.v1.model.GetSnapshotOptions;
+import com.ibm.cloud.is.vpc.v1.model.GetSnapshotSoftwareAttachmentOptions;
 import com.ibm.cloud.is.vpc.v1.model.GetSubnetNetworkAclOptions;
 import com.ibm.cloud.is.vpc.v1.model.GetSubnetOptions;
 import com.ibm.cloud.is.vpc.v1.model.GetSubnetPublicGatewayOptions;
@@ -326,6 +327,7 @@ import com.ibm.cloud.is.vpc.v1.model.GetVirtualNetworkInterfaceOptions;
 import com.ibm.cloud.is.vpc.v1.model.GetVolumeJobOptions;
 import com.ibm.cloud.is.vpc.v1.model.GetVolumeOptions;
 import com.ibm.cloud.is.vpc.v1.model.GetVolumeProfileOptions;
+import com.ibm.cloud.is.vpc.v1.model.GetVolumeSoftwareAttachmentOptions;
 import com.ibm.cloud.is.vpc.v1.model.GetVpcAddressPrefixOptions;
 import com.ibm.cloud.is.vpc.v1.model.GetVpcDefaultNetworkAclOptions;
 import com.ibm.cloud.is.vpc.v1.model.GetVpcDefaultRoutingTableOptions;
@@ -336,6 +338,7 @@ import com.ibm.cloud.is.vpc.v1.model.GetVpcRouteOptions;
 import com.ibm.cloud.is.vpc.v1.model.GetVpcRoutingTableOptions;
 import com.ibm.cloud.is.vpc.v1.model.GetVpcRoutingTableRouteOptions;
 import com.ibm.cloud.is.vpc.v1.model.GetVpnGatewayConnectionOptions;
+import com.ibm.cloud.is.vpc.v1.model.GetVpnGatewayMemberOptions;
 import com.ibm.cloud.is.vpc.v1.model.GetVpnGatewayOptions;
 import com.ibm.cloud.is.vpc.v1.model.GetVpnGatewayServiceConnectionOptions;
 import com.ibm.cloud.is.vpc.v1.model.GetVpnServerClientConfigurationOptions;
@@ -464,6 +467,7 @@ import com.ibm.cloud.is.vpc.v1.model.ListSharesOptions;
 import com.ibm.cloud.is.vpc.v1.model.ListSnapshotClonesOptions;
 import com.ibm.cloud.is.vpc.v1.model.ListSnapshotConsistencyGroupsOptions;
 import com.ibm.cloud.is.vpc.v1.model.ListSnapshotInstanceProfilesOptions;
+import com.ibm.cloud.is.vpc.v1.model.ListSnapshotSoftwareAttachmentsOptions;
 import com.ibm.cloud.is.vpc.v1.model.ListSnapshotsOptions;
 import com.ibm.cloud.is.vpc.v1.model.ListSubnetReservedIpsOptions;
 import com.ibm.cloud.is.vpc.v1.model.ListSubnetsOptions;
@@ -472,6 +476,7 @@ import com.ibm.cloud.is.vpc.v1.model.ListVirtualNetworkInterfacesOptions;
 import com.ibm.cloud.is.vpc.v1.model.ListVolumeInstanceProfilesOptions;
 import com.ibm.cloud.is.vpc.v1.model.ListVolumeJobsOptions;
 import com.ibm.cloud.is.vpc.v1.model.ListVolumeProfilesOptions;
+import com.ibm.cloud.is.vpc.v1.model.ListVolumeSoftwareAttachmentsOptions;
 import com.ibm.cloud.is.vpc.v1.model.ListVolumesOptions;
 import com.ibm.cloud.is.vpc.v1.model.ListVpcAddressPrefixesOptions;
 import com.ibm.cloud.is.vpc.v1.model.ListVpcDnsResolutionBindingsOptions;
@@ -483,6 +488,7 @@ import com.ibm.cloud.is.vpc.v1.model.ListVpnGatewayAdvertisedCidrsOptions;
 import com.ibm.cloud.is.vpc.v1.model.ListVpnGatewayConnectionsLocalCidrsOptions;
 import com.ibm.cloud.is.vpc.v1.model.ListVpnGatewayConnectionsOptions;
 import com.ibm.cloud.is.vpc.v1.model.ListVpnGatewayConnectionsPeerCidrsOptions;
+import com.ibm.cloud.is.vpc.v1.model.ListVpnGatewayMembersOptions;
 import com.ibm.cloud.is.vpc.v1.model.ListVpnGatewayServiceConnectionsOptions;
 import com.ibm.cloud.is.vpc.v1.model.ListVpnGatewaysOptions;
 import com.ibm.cloud.is.vpc.v1.model.ListVpnServerClientsOptions;
@@ -540,6 +546,7 @@ import com.ibm.cloud.is.vpc.v1.model.ReplaceBareMetalServerInitializationOptions
 import com.ibm.cloud.is.vpc.v1.model.ReplaceLoadBalancerPoolMembersOptions;
 import com.ibm.cloud.is.vpc.v1.model.ReplaceSubnetNetworkAclOptions;
 import com.ibm.cloud.is.vpc.v1.model.ReplaceSubnetRoutingTableOptions;
+import com.ibm.cloud.is.vpc.v1.model.ReplaceVpnGatewayMemberOptions;
 import com.ibm.cloud.is.vpc.v1.model.Reservation;
 import com.ibm.cloud.is.vpc.v1.model.ReservationCollection;
 import com.ibm.cloud.is.vpc.v1.model.ReservedIP;
@@ -581,6 +588,8 @@ import com.ibm.cloud.is.vpc.v1.model.SnapshotCollection;
 import com.ibm.cloud.is.vpc.v1.model.SnapshotConsistencyGroup;
 import com.ibm.cloud.is.vpc.v1.model.SnapshotConsistencyGroupCollection;
 import com.ibm.cloud.is.vpc.v1.model.SnapshotInstanceProfileCollection;
+import com.ibm.cloud.is.vpc.v1.model.SnapshotSoftwareAttachment;
+import com.ibm.cloud.is.vpc.v1.model.SnapshotSoftwareAttachmentCollection;
 import com.ibm.cloud.is.vpc.v1.model.StartBareMetalServerOptions;
 import com.ibm.cloud.is.vpc.v1.model.StopBareMetalServerOptions;
 import com.ibm.cloud.is.vpc.v1.model.Subnet;
@@ -644,11 +653,13 @@ import com.ibm.cloud.is.vpc.v1.model.UpdateShareOptions;
 import com.ibm.cloud.is.vpc.v1.model.UpdateShareSnapshotOptions;
 import com.ibm.cloud.is.vpc.v1.model.UpdateSnapshotConsistencyGroupOptions;
 import com.ibm.cloud.is.vpc.v1.model.UpdateSnapshotOptions;
+import com.ibm.cloud.is.vpc.v1.model.UpdateSnapshotSoftwareAttachmentOptions;
 import com.ibm.cloud.is.vpc.v1.model.UpdateSubnetOptions;
 import com.ibm.cloud.is.vpc.v1.model.UpdateSubnetReservedIpOptions;
 import com.ibm.cloud.is.vpc.v1.model.UpdateVirtualNetworkInterfaceOptions;
 import com.ibm.cloud.is.vpc.v1.model.UpdateVolumeJobOptions;
 import com.ibm.cloud.is.vpc.v1.model.UpdateVolumeOptions;
+import com.ibm.cloud.is.vpc.v1.model.UpdateVolumeSoftwareAttachmentOptions;
 import com.ibm.cloud.is.vpc.v1.model.UpdateVpcAddressPrefixOptions;
 import com.ibm.cloud.is.vpc.v1.model.UpdateVpcDnsResolutionBindingOptions;
 import com.ibm.cloud.is.vpc.v1.model.UpdateVpcOptions;
@@ -669,6 +680,8 @@ import com.ibm.cloud.is.vpc.v1.model.VPNGatewayCollection;
 import com.ibm.cloud.is.vpc.v1.model.VPNGatewayConnection;
 import com.ibm.cloud.is.vpc.v1.model.VPNGatewayConnectionCIDRs;
 import com.ibm.cloud.is.vpc.v1.model.VPNGatewayConnectionCollection;
+import com.ibm.cloud.is.vpc.v1.model.VPNGatewayMember;
+import com.ibm.cloud.is.vpc.v1.model.VPNGatewayMemberCollection;
 import com.ibm.cloud.is.vpc.v1.model.VPNGatewayServiceConnection;
 import com.ibm.cloud.is.vpc.v1.model.VPNGatewayServiceConnectionCollection;
 import com.ibm.cloud.is.vpc.v1.model.VPNServer;
@@ -688,6 +701,8 @@ import com.ibm.cloud.is.vpc.v1.model.VolumeJob;
 import com.ibm.cloud.is.vpc.v1.model.VolumeJobCollection;
 import com.ibm.cloud.is.vpc.v1.model.VolumeProfile;
 import com.ibm.cloud.is.vpc.v1.model.VolumeProfileCollection;
+import com.ibm.cloud.is.vpc.v1.model.VolumeSoftwareAttachment;
+import com.ibm.cloud.is.vpc.v1.model.VolumeSoftwareAttachmentCollection;
 import com.ibm.cloud.is.vpc.v1.model.Zone;
 import com.ibm.cloud.is.vpc.v1.model.ZoneCollection;
 import com.ibm.cloud.sdk.core.http.RequestBuilder;
@@ -766,9 +781,9 @@ public class Vpc extends BaseService {
 
   private Long generation = Long.valueOf("2");
 
-  private String version = "2026-09-01";
+  private String version = "2026-10-06";
 
- /**
+  /**
    * Class method which constructs an instance of the `Vpc` client.
    * The default service name is used to configure the client instance.
    *
@@ -830,7 +845,7 @@ public class Vpc extends BaseService {
    * Gets the version.
    *
    * The API version, in format `YYYY-MM-DD`. For the API behavior documented here, specify any date between
-   * `2026-09-01` and `2026-09-03`.
+   * `2026-09-01` and `2026-10-08`.
    *
    * @return the version
    */
@@ -12019,6 +12034,93 @@ public class Vpc extends BaseService {
   }
 
   /**
+   * List snapshot software attachments associated with a snapshot.
+   *
+   * This request lists software attachments associated with a snapshot.
+   *
+   * The snapshot software attachments will be sorted by their `created_at` property values, with newest snapshot
+   * software attachments first. Software attachments with identical
+   * `created_at` property values will in turn be sorted by ascending `name` property values.
+   *
+   * @param listSnapshotSoftwareAttachmentsOptions the {@link ListSnapshotSoftwareAttachmentsOptions} containing the options for the call
+   * @return a {@link ServiceCall} with a result of type {@link SnapshotSoftwareAttachmentCollection}
+   */
+  public ServiceCall<SnapshotSoftwareAttachmentCollection> listSnapshotSoftwareAttachments(ListSnapshotSoftwareAttachmentsOptions listSnapshotSoftwareAttachmentsOptions) {
+    com.ibm.cloud.sdk.core.util.Validator.notNull(listSnapshotSoftwareAttachmentsOptions,
+      "listSnapshotSoftwareAttachmentsOptions cannot be null");
+    Map<String, String> pathParamsMap = new HashMap<String, String>();
+    pathParamsMap.put("snapshot_id", listSnapshotSoftwareAttachmentsOptions.snapshotId());
+    RequestBuilder builder = RequestBuilder.get(RequestBuilder.resolveRequestUrl(getServiceUrl(), "/snapshots/{snapshot_id}/software_attachments", pathParamsMap));
+    Map<String, String> sdkHeaders = SdkCommon.getSdkHeaders("vpc", "v1", "listSnapshotSoftwareAttachments");
+    for (Entry<String, String> header : sdkHeaders.entrySet()) {
+      builder.header(header.getKey(), header.getValue());
+    }
+    builder.header("Accept", "application/json");
+    builder.query("version", String.valueOf(this.version));
+    builder.query("generation", String.valueOf(this.generation));
+    ResponseConverter<SnapshotSoftwareAttachmentCollection> responseConverter =
+      ResponseConverterUtils.getValue(new com.google.gson.reflect.TypeToken<SnapshotSoftwareAttachmentCollection>() { }.getType());
+    return createServiceCall(builder.build(), responseConverter);
+  }
+
+  /**
+   * Retrieve a snapshot software attachment.
+   *
+   * This request retrieves a single snapshot software attachment specified by identifier in the URL.
+   *
+   * @param getSnapshotSoftwareAttachmentOptions the {@link GetSnapshotSoftwareAttachmentOptions} containing the options for the call
+   * @return a {@link ServiceCall} with a result of type {@link SnapshotSoftwareAttachment}
+   */
+  public ServiceCall<SnapshotSoftwareAttachment> getSnapshotSoftwareAttachment(GetSnapshotSoftwareAttachmentOptions getSnapshotSoftwareAttachmentOptions) {
+    com.ibm.cloud.sdk.core.util.Validator.notNull(getSnapshotSoftwareAttachmentOptions,
+      "getSnapshotSoftwareAttachmentOptions cannot be null");
+    Map<String, String> pathParamsMap = new HashMap<String, String>();
+    pathParamsMap.put("snapshot_id", getSnapshotSoftwareAttachmentOptions.snapshotId());
+    pathParamsMap.put("id", getSnapshotSoftwareAttachmentOptions.id());
+    RequestBuilder builder = RequestBuilder.get(RequestBuilder.resolveRequestUrl(getServiceUrl(), "/snapshots/{snapshot_id}/software_attachments/{id}", pathParamsMap));
+    Map<String, String> sdkHeaders = SdkCommon.getSdkHeaders("vpc", "v1", "getSnapshotSoftwareAttachment");
+    for (Entry<String, String> header : sdkHeaders.entrySet()) {
+      builder.header(header.getKey(), header.getValue());
+    }
+    builder.header("Accept", "application/json");
+    builder.query("version", String.valueOf(this.version));
+    builder.query("generation", String.valueOf(this.generation));
+    ResponseConverter<SnapshotSoftwareAttachment> responseConverter =
+      ResponseConverterUtils.getValue(new com.google.gson.reflect.TypeToken<SnapshotSoftwareAttachment>() { }.getType());
+    return createServiceCall(builder.build(), responseConverter);
+  }
+
+  /**
+   * Update a snapshot software attachment.
+   *
+   * This request updates a snapshot software attachment with the information provided in a snapshot software attachment
+   * patch object. The snapshot software attachment patch object is structured in the same way as a retrieved snapshot
+   * software attachment and needs to contain only the information to be updated.
+   *
+   * @param updateSnapshotSoftwareAttachmentOptions the {@link UpdateSnapshotSoftwareAttachmentOptions} containing the options for the call
+   * @return a {@link ServiceCall} with a result of type {@link SnapshotSoftwareAttachment}
+   */
+  public ServiceCall<SnapshotSoftwareAttachment> updateSnapshotSoftwareAttachment(UpdateSnapshotSoftwareAttachmentOptions updateSnapshotSoftwareAttachmentOptions) {
+    com.ibm.cloud.sdk.core.util.Validator.notNull(updateSnapshotSoftwareAttachmentOptions,
+      "updateSnapshotSoftwareAttachmentOptions cannot be null");
+    Map<String, String> pathParamsMap = new HashMap<String, String>();
+    pathParamsMap.put("snapshot_id", updateSnapshotSoftwareAttachmentOptions.snapshotId());
+    pathParamsMap.put("id", updateSnapshotSoftwareAttachmentOptions.id());
+    RequestBuilder builder = RequestBuilder.patch(RequestBuilder.resolveRequestUrl(getServiceUrl(), "/snapshots/{snapshot_id}/software_attachments/{id}", pathParamsMap));
+    Map<String, String> sdkHeaders = SdkCommon.getSdkHeaders("vpc", "v1", "updateSnapshotSoftwareAttachment");
+    for (Entry<String, String> header : sdkHeaders.entrySet()) {
+      builder.header(header.getKey(), header.getValue());
+    }
+    builder.header("Accept", "application/json");
+    builder.query("version", String.valueOf(this.version));
+    builder.query("generation", String.valueOf(this.generation));
+    builder.bodyContent(com.ibm.cloud.sdk.core.util.GsonSingleton.getGsonWithSerializeNulls().toJson(updateSnapshotSoftwareAttachmentOptions.snapshotSoftwareAttachmentPatch()), "application/merge-patch+json");
+    ResponseConverter<SnapshotSoftwareAttachment> responseConverter =
+      ResponseConverterUtils.getValue(new com.google.gson.reflect.TypeToken<SnapshotSoftwareAttachment>() { }.getType());
+    return createServiceCall(builder.build(), responseConverter);
+  }
+
+  /**
    * List subnets.
    *
    * This request lists subnets in the region. Subnets are contiguous ranges of IP addresses specified in CIDR block
@@ -13485,6 +13587,93 @@ public class Vpc extends BaseService {
     builder.query("generation", String.valueOf(this.generation));
     ResponseConverter<VolumeJob> responseConverter =
       ResponseConverterUtils.getValue(new com.google.gson.reflect.TypeToken<VolumeJob>() { }.getType());
+    return createServiceCall(builder.build(), responseConverter);
+  }
+
+  /**
+   * List volume software attachments associated with a volume.
+   *
+   * This request lists software attachments associated with a volume.
+   *
+   * The volume software attachments will be sorted by their `created_at` property values, with newest volume software
+   * attachments first. Software attachments with identical `created_at` property values will in turn be sorted by
+   * ascending `name` property values.
+   *
+   * @param listVolumeSoftwareAttachmentsOptions the {@link ListVolumeSoftwareAttachmentsOptions} containing the options for the call
+   * @return a {@link ServiceCall} with a result of type {@link VolumeSoftwareAttachmentCollection}
+   */
+  public ServiceCall<VolumeSoftwareAttachmentCollection> listVolumeSoftwareAttachments(ListVolumeSoftwareAttachmentsOptions listVolumeSoftwareAttachmentsOptions) {
+    com.ibm.cloud.sdk.core.util.Validator.notNull(listVolumeSoftwareAttachmentsOptions,
+      "listVolumeSoftwareAttachmentsOptions cannot be null");
+    Map<String, String> pathParamsMap = new HashMap<String, String>();
+    pathParamsMap.put("volume_id", listVolumeSoftwareAttachmentsOptions.volumeId());
+    RequestBuilder builder = RequestBuilder.get(RequestBuilder.resolveRequestUrl(getServiceUrl(), "/volumes/{volume_id}/software_attachments", pathParamsMap));
+    Map<String, String> sdkHeaders = SdkCommon.getSdkHeaders("vpc", "v1", "listVolumeSoftwareAttachments");
+    for (Entry<String, String> header : sdkHeaders.entrySet()) {
+      builder.header(header.getKey(), header.getValue());
+    }
+    builder.header("Accept", "application/json");
+    builder.query("version", String.valueOf(this.version));
+    builder.query("generation", String.valueOf(this.generation));
+    ResponseConverter<VolumeSoftwareAttachmentCollection> responseConverter =
+      ResponseConverterUtils.getValue(new com.google.gson.reflect.TypeToken<VolumeSoftwareAttachmentCollection>() { }.getType());
+    return createServiceCall(builder.build(), responseConverter);
+  }
+
+  /**
+   * Retrieve a volume software attachment.
+   *
+   * This request retrieves a single volume software attachment specified by identifier in the URL.
+   *
+   * @param getVolumeSoftwareAttachmentOptions the {@link GetVolumeSoftwareAttachmentOptions} containing the options for the call
+   * @return a {@link ServiceCall} with a result of type {@link VolumeSoftwareAttachment}
+   */
+  public ServiceCall<VolumeSoftwareAttachment> getVolumeSoftwareAttachment(GetVolumeSoftwareAttachmentOptions getVolumeSoftwareAttachmentOptions) {
+    com.ibm.cloud.sdk.core.util.Validator.notNull(getVolumeSoftwareAttachmentOptions,
+      "getVolumeSoftwareAttachmentOptions cannot be null");
+    Map<String, String> pathParamsMap = new HashMap<String, String>();
+    pathParamsMap.put("volume_id", getVolumeSoftwareAttachmentOptions.volumeId());
+    pathParamsMap.put("id", getVolumeSoftwareAttachmentOptions.id());
+    RequestBuilder builder = RequestBuilder.get(RequestBuilder.resolveRequestUrl(getServiceUrl(), "/volumes/{volume_id}/software_attachments/{id}", pathParamsMap));
+    Map<String, String> sdkHeaders = SdkCommon.getSdkHeaders("vpc", "v1", "getVolumeSoftwareAttachment");
+    for (Entry<String, String> header : sdkHeaders.entrySet()) {
+      builder.header(header.getKey(), header.getValue());
+    }
+    builder.header("Accept", "application/json");
+    builder.query("version", String.valueOf(this.version));
+    builder.query("generation", String.valueOf(this.generation));
+    ResponseConverter<VolumeSoftwareAttachment> responseConverter =
+      ResponseConverterUtils.getValue(new com.google.gson.reflect.TypeToken<VolumeSoftwareAttachment>() { }.getType());
+    return createServiceCall(builder.build(), responseConverter);
+  }
+
+  /**
+   * Update a volume software attachment.
+   *
+   * This request updates a volume software attachment with the information provided in a volume software attachment
+   * patch object. The volume software attachment patch object is structured in the same way as a retrieved volume
+   * software attachment and needs to contain only the information to be updated.
+   *
+   * @param updateVolumeSoftwareAttachmentOptions the {@link UpdateVolumeSoftwareAttachmentOptions} containing the options for the call
+   * @return a {@link ServiceCall} with a result of type {@link VolumeSoftwareAttachment}
+   */
+  public ServiceCall<VolumeSoftwareAttachment> updateVolumeSoftwareAttachment(UpdateVolumeSoftwareAttachmentOptions updateVolumeSoftwareAttachmentOptions) {
+    com.ibm.cloud.sdk.core.util.Validator.notNull(updateVolumeSoftwareAttachmentOptions,
+      "updateVolumeSoftwareAttachmentOptions cannot be null");
+    Map<String, String> pathParamsMap = new HashMap<String, String>();
+    pathParamsMap.put("volume_id", updateVolumeSoftwareAttachmentOptions.volumeId());
+    pathParamsMap.put("id", updateVolumeSoftwareAttachmentOptions.id());
+    RequestBuilder builder = RequestBuilder.patch(RequestBuilder.resolveRequestUrl(getServiceUrl(), "/volumes/{volume_id}/software_attachments/{id}", pathParamsMap));
+    Map<String, String> sdkHeaders = SdkCommon.getSdkHeaders("vpc", "v1", "updateVolumeSoftwareAttachment");
+    for (Entry<String, String> header : sdkHeaders.entrySet()) {
+      builder.header(header.getKey(), header.getValue());
+    }
+    builder.header("Accept", "application/json");
+    builder.query("version", String.valueOf(this.version));
+    builder.query("generation", String.valueOf(this.generation));
+    builder.bodyContent(com.ibm.cloud.sdk.core.util.GsonSingleton.getGsonWithSerializeNulls().toJson(updateVolumeSoftwareAttachmentOptions.volumeSoftwareAttachmentPatch()), "application/merge-patch+json");
+    ResponseConverter<VolumeSoftwareAttachment> responseConverter =
+      ResponseConverterUtils.getValue(new com.google.gson.reflect.TypeToken<VolumeSoftwareAttachment>() { }.getType());
     return createServiceCall(builder.build(), responseConverter);
   }
 
@@ -15740,6 +15929,92 @@ public class Vpc extends BaseService {
     builder.query("version", String.valueOf(this.version));
     builder.query("generation", String.valueOf(this.generation));
     ResponseConverter<Void> responseConverter = ResponseConverterUtils.getVoid();
+    return createServiceCall(builder.build(), responseConverter);
+  }
+
+  /**
+   * List members of a VPN gateway.
+   *
+   * This request lists members of a VPN gateway.
+   *
+   * @param listVpnGatewayMembersOptions the {@link ListVpnGatewayMembersOptions} containing the options for the call
+   * @return a {@link ServiceCall} with a result of type {@link VPNGatewayMemberCollection}
+   */
+  public ServiceCall<VPNGatewayMemberCollection> listVpnGatewayMembers(ListVpnGatewayMembersOptions listVpnGatewayMembersOptions) {
+    com.ibm.cloud.sdk.core.util.Validator.notNull(listVpnGatewayMembersOptions,
+      "listVpnGatewayMembersOptions cannot be null");
+    Map<String, String> pathParamsMap = new HashMap<String, String>();
+    pathParamsMap.put("vpn_gateway_id", listVpnGatewayMembersOptions.vpnGatewayId());
+    RequestBuilder builder = RequestBuilder.get(RequestBuilder.resolveRequestUrl(getServiceUrl(), "/vpn_gateways/{vpn_gateway_id}/members", pathParamsMap));
+    Map<String, String> sdkHeaders = SdkCommon.getSdkHeaders("vpc", "v1", "listVpnGatewayMembers");
+    for (Entry<String, String> header : sdkHeaders.entrySet()) {
+      builder.header(header.getKey(), header.getValue());
+    }
+    builder.header("Accept", "application/json");
+    builder.query("version", String.valueOf(this.version));
+    builder.query("generation", String.valueOf(this.generation));
+    ResponseConverter<VPNGatewayMemberCollection> responseConverter =
+      ResponseConverterUtils.getValue(new com.google.gson.reflect.TypeToken<VPNGatewayMemberCollection>() { }.getType());
+    return createServiceCall(builder.build(), responseConverter);
+  }
+
+  /**
+   * Retrieve a VPN gateway member.
+   *
+   * This request retrieves a single VPN gateway member specified by the identifier in the URL.
+   *
+   * @param getVpnGatewayMemberOptions the {@link GetVpnGatewayMemberOptions} containing the options for the call
+   * @return a {@link ServiceCall} with a result of type {@link VPNGatewayMember}
+   */
+  public ServiceCall<VPNGatewayMember> getVpnGatewayMember(GetVpnGatewayMemberOptions getVpnGatewayMemberOptions) {
+    com.ibm.cloud.sdk.core.util.Validator.notNull(getVpnGatewayMemberOptions,
+      "getVpnGatewayMemberOptions cannot be null");
+    Map<String, String> pathParamsMap = new HashMap<String, String>();
+    pathParamsMap.put("vpn_gateway_id", getVpnGatewayMemberOptions.vpnGatewayId());
+    pathParamsMap.put("id", getVpnGatewayMemberOptions.id());
+    RequestBuilder builder = RequestBuilder.get(RequestBuilder.resolveRequestUrl(getServiceUrl(), "/vpn_gateways/{vpn_gateway_id}/members/{id}", pathParamsMap));
+    Map<String, String> sdkHeaders = SdkCommon.getSdkHeaders("vpc", "v1", "getVpnGatewayMember");
+    for (Entry<String, String> header : sdkHeaders.entrySet()) {
+      builder.header(header.getKey(), header.getValue());
+    }
+    builder.header("Accept", "application/json");
+    builder.query("version", String.valueOf(this.version));
+    builder.query("generation", String.valueOf(this.generation));
+    ResponseConverter<VPNGatewayMember> responseConverter =
+      ResponseConverterUtils.getValue(new com.google.gson.reflect.TypeToken<VPNGatewayMember>() { }.getType());
+    return createServiceCall(builder.build(), responseConverter);
+  }
+
+  /**
+   * Replace a VPN gateway member.
+   *
+   * This request sets the subnet for a VPN gateway member by moving it to a new subnet.
+   *
+   * The existing reserved IP for `private_ip` will be unbound and a new reserved IP will be allocated from the provided
+   * subnet.
+   *
+   * @param replaceVpnGatewayMemberOptions the {@link ReplaceVpnGatewayMemberOptions} containing the options for the call
+   * @return a {@link ServiceCall} with a result of type {@link VPNGatewayMember}
+   */
+  public ServiceCall<VPNGatewayMember> replaceVpnGatewayMember(ReplaceVpnGatewayMemberOptions replaceVpnGatewayMemberOptions) {
+    com.ibm.cloud.sdk.core.util.Validator.notNull(replaceVpnGatewayMemberOptions,
+      "replaceVpnGatewayMemberOptions cannot be null");
+    Map<String, String> pathParamsMap = new HashMap<String, String>();
+    pathParamsMap.put("vpn_gateway_id", replaceVpnGatewayMemberOptions.vpnGatewayId());
+    pathParamsMap.put("id", replaceVpnGatewayMemberOptions.id());
+    RequestBuilder builder = RequestBuilder.put(RequestBuilder.resolveRequestUrl(getServiceUrl(), "/vpn_gateways/{vpn_gateway_id}/members/{id}", pathParamsMap));
+    Map<String, String> sdkHeaders = SdkCommon.getSdkHeaders("vpc", "v1", "replaceVpnGatewayMember");
+    for (Entry<String, String> header : sdkHeaders.entrySet()) {
+      builder.header(header.getKey(), header.getValue());
+    }
+    builder.header("Accept", "application/json");
+    builder.query("version", String.valueOf(this.version));
+    builder.query("generation", String.valueOf(this.generation));
+    final JsonObject contentJson = new JsonObject();
+    contentJson.add("private_ip", com.ibm.cloud.sdk.core.util.GsonSingleton.getGson().toJsonTree(replaceVpnGatewayMemberOptions.privateIp()));
+    builder.bodyJson(contentJson);
+    ResponseConverter<VPNGatewayMember> responseConverter =
+      ResponseConverterUtils.getValue(new com.google.gson.reflect.TypeToken<VPNGatewayMember>() { }.getType());
     return createServiceCall(builder.build(), responseConverter);
   }
 

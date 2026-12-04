@@ -1,5 +1,5 @@
 /*
- * (C) Copyright IBM Corp. 2023, 2024, 2025, 2026.
+ * (C) Copyright IBM Corp. 2020, 2026.
  *
  * Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with
  * the License. You may obtain a copy of the License at
@@ -24,6 +24,17 @@ import com.ibm.cloud.sdk.core.util.GsonSingleton;
  */
 public class VPNGatewayPatch extends GenericModel {
 
+  /**
+   * The VPN gateway availability mode. Supported by route mode VPN gateways. Cannot be updated to `zonal`.
+   * - `regional`: The VPN gateway will allow members in multiple zones in the region.
+   */
+  public interface AvailabilityMode {
+    /** regional. */
+    String REGIONAL = "regional";
+  }
+
+  @SerializedName("availability_mode")
+  protected String availabilityMode;
   @SerializedName("local_asn")
   protected Long localAsn;
   protected String name;
@@ -32,6 +43,7 @@ public class VPNGatewayPatch extends GenericModel {
    * Builder.
    */
   public static class Builder {
+    private String availabilityMode;
     private Long localAsn;
     private String name;
 
@@ -41,6 +53,7 @@ public class VPNGatewayPatch extends GenericModel {
      * @param vpnGatewayPatch the instance to initialize the Builder with
      */
     private Builder(VPNGatewayPatch vpnGatewayPatch) {
+      this.availabilityMode = vpnGatewayPatch.availabilityMode;
       this.localAsn = vpnGatewayPatch.localAsn;
       this.name = vpnGatewayPatch.name;
     }
@@ -58,6 +71,17 @@ public class VPNGatewayPatch extends GenericModel {
      */
     public VPNGatewayPatch build() {
       return new VPNGatewayPatch(this);
+    }
+
+    /**
+     * Set the availabilityMode.
+     *
+     * @param availabilityMode the availabilityMode
+     * @return the VPNGatewayPatch builder
+     */
+    public Builder availabilityMode(String availabilityMode) {
+      this.availabilityMode = availabilityMode;
+      return this;
     }
 
     /**
@@ -86,6 +110,7 @@ public class VPNGatewayPatch extends GenericModel {
   protected VPNGatewayPatch() { }
 
   protected VPNGatewayPatch(Builder builder) {
+    availabilityMode = builder.availabilityMode;
     localAsn = builder.localAsn;
     name = builder.name;
   }
@@ -97,6 +122,18 @@ public class VPNGatewayPatch extends GenericModel {
    */
   public Builder newBuilder() {
     return new Builder(this);
+  }
+
+  /**
+   * Gets the availabilityMode.
+   *
+   * The VPN gateway availability mode. Supported by route mode VPN gateways. Cannot be updated to `zonal`.
+   * - `regional`: The VPN gateway will allow members in multiple zones in the region.
+   *
+   * @return the availabilityMode
+   */
+  public String availabilityMode() {
+    return availabilityMode;
   }
 
   /**

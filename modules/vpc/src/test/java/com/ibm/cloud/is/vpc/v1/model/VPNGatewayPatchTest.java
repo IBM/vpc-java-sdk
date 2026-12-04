@@ -1,5 +1,5 @@
 /*
- * (C) Copyright IBM Corp. 2023, 2024, 2025, 2026.
+ * (C) Copyright IBM Corp. 2020, 2026.
  *
  * Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with
  * the License. You may obtain a copy of the License at
@@ -33,9 +33,11 @@ public class VPNGatewayPatchTest {
   @Test
   public void testVPNGatewayPatch() throws Throwable {
     VPNGatewayPatch vpnGatewayPatchModel = new VPNGatewayPatch.Builder()
+      .availabilityMode("regional")
       .localAsn(Long.valueOf("64520"))
       .name("my-vpn-gateway")
       .build();
+    assertEquals(vpnGatewayPatchModel.availabilityMode(), "regional");
     assertEquals(vpnGatewayPatchModel.localAsn(), Long.valueOf("64520"));
     assertEquals(vpnGatewayPatchModel.name(), "my-vpn-gateway");
 
@@ -43,18 +45,21 @@ public class VPNGatewayPatchTest {
 
     VPNGatewayPatch vpnGatewayPatchModelNew = TestUtilities.deserialize(json, VPNGatewayPatch.class);
     assertTrue(vpnGatewayPatchModelNew instanceof VPNGatewayPatch);
+    assertEquals(vpnGatewayPatchModelNew.availabilityMode(), "regional");
     assertEquals(vpnGatewayPatchModelNew.localAsn(), Long.valueOf("64520"));
     assertEquals(vpnGatewayPatchModelNew.name(), "my-vpn-gateway");
   }
   @Test
   public void testVPNGatewayPatchAsPatch() throws Throwable {
     VPNGatewayPatch vpnGatewayPatchModel = new VPNGatewayPatch.Builder()
+      .availabilityMode("regional")
       .localAsn(Long.valueOf("64520"))
       .name("my-vpn-gateway")
       .build();
 
     Map<String, Object> mergePatch = vpnGatewayPatchModel.asPatch();
 
+    assertEquals(mergePatch.get("availability_mode"), "regional");
     assertTrue(mergePatch.containsKey("local_asn"));
     assertEquals(mergePatch.get("name"), "my-vpn-gateway");
   }
