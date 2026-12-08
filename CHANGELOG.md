@@ -1,3 +1,10 @@
+# [0.31.0](https://github.com/IBM/vpc-java-sdk/compare/0.30.0...0.31.0) (2026-12-08)
+
+
+### Features
+
+* **spec:** updated the sdk as per the api spec released on 2026-10-06 along with vulnerabilities ([#89](https://github.com/IBM/vpc-java-sdk/issues/89)) ([8b41a11](https://github.com/IBM/vpc-java-sdk/commit/8b41a11fc0805a30d8c3f2352dec08cb0bb8cfca))
+
 # [0.30.0](https://github.com/IBM/vpc-java-sdk/compare/0.29.0...0.30.0) (2026-09-10)
 
 
