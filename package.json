@@ -4,22 +4,20 @@
   "version": "0.0.0",
   "description": "This package.json is being used to manage semantic-release and its dependencies",
   "license": "Apache-2.0",
+  "type": "module",
   "devDependencies": {
-    "semantic-release": "25.0.9",
-    "@semantic-release/changelog": "6.0.3",
-    "@semantic-release/exec": "7.1.0",
-    "@semantic-release/git": "10.0.1",
-    "@semantic-release/github": "11.0.6",
-    "@semantic-release/npm": "13.2.0"
+    "@semantic-release/changelog": "^8.0.0",
+    "@semantic-release/commit-analyzer": "^14.0.0",
+    "@semantic-release/core": "^1.0.0",
+    "@semantic-release/exec": "^8.0.1",
+    "@semantic-release/git": "^12.0.0",
+    "@semantic-release/github": "^13.0.2",
+    "@semantic-release/release-notes-generator": "^15.0.1"
   },
   "scripts": {
-    "semantic-release": "semantic-release"
+    "semantic-release": "node release.js"
   },
   "engines": {
-    "npm": ">=11.6.2",
-    "node": ">=20.8.1"
-  },
-  "overrides": {
-    "npm": "11.21.2"
+    "node": ">=26.13"
   }
 }
